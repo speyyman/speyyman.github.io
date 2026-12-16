@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sanctions lists: timing and matching — Saeed Peyman</title><meta name="description" content="For Russian companies sanctioned by the US, the UK and the EU since February 2022: which list came first, how long the others took, and how well tax numbers and names line up across lists."><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea"><meta name="color-scheme" content="light dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://speyyman.github.io/work/sanctions-lag/"><meta property="og:type" content="article"><meta property="og:url" content="https://speyyman.github.io/work/sanctions-lag/"><meta property="og:title" content="Sanctions lists: timing and matching — Saeed Peyman"><meta property="og:description" content="For Russian companies sanctioned by the US, the UK and the EU since February 2022: which list came first, how long the others took, and how well tax numbers and names line up across lists."><meta property="og:image" content="https://speyyman.github.io/og/sanctions-lag.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sanctions lists: timing and matching — Saeed Peyman"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://speyyman.github.io/og/sanctions-lag.png"><script type="application/ld+json">{"@context":"https://schema.org","author":{"@type":"Person","name":"Saeed Peyman","url":"https://speyyman.github.io/","sameAs":["https://github.com/speyyman"]},"url":"https://speyyman.github.io/work/sanctions-lag/","@type":"CreativeWork","name":"Sanctions lists: timing and matching"}</script><link rel="stylesheet" href="/_astro/theme.CLc8j4yN.css"><style>@font-face{font-family:IBM Plex Mono;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2)format("woff2"),url(/_astro/ibm-plex-mono-latin-400-normal.VQZwGNOI.woff)format("woff")}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/">Saeed Peyman</a><nav aria-label="Site"><a href="/#index">Work</a><a href="/research/">Research</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="mailto:saeeeed@duck.com">Email</a></nav></header><main id="main"><article class="entry"><header class="hero ink-light" style="--bg-cover:#3f5a6b;--ink-cover:#ece7dc"><div class="wrap"><p class="hero-meta">Data analysis · Covers listings from 24 February 2022 to 14 December 2026</p><h1 class="face-condensed">Sanctions lists: timing and matching</h1><img class="hero-art" src="/covers/lag.webp" alt="" width="800" height="600"></div></header><div class="column"><p class="lede">For Russian companies sanctioned by the US, the UK and the EU since February 2022: which list came first, how long the others took, and how well tax numbers and names line up across lists.</p><aside class="about-entry"><dl><div><dt>Covers</dt><dd>listings from 24 February 2022 to 14 December 2026</dd></div><div><dt>First published</dt><dd>14 December 2026</dd></div><div><dt>Data downloaded</dt><dd>14 December 2026</dd></div><div><dt>Coverage</dt><dd>Listings from 24 February 2022</dd></div><div><dt>Matching</dt><dd>By Russian tax number, then by name</dd></div><div><dt>Built with</dt><dd>Python standard library; SVG written by the script</dd></div><div><dt>Sources</dt><dd><span class="line">OFAC Specially Designated Nationals list</span><span class="line">UK Sanctions List</span><span class="line">EU consolidated financial sanctions list</span><span class="line">GLEIF LEI records</span></dd></div><div><dt>Code</dt><dd><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/sanctions-lag">analysis/sanctions-lag/</a></span><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/name-matching">analysis/name-matching/</a></span><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/name-matching-threshold">analysis/name-matching-threshold/</a></span><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/ownership-control">analysis/ownership-control/</a></span><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/sanctions-years">analysis/sanctions-years/</a></span><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/sanctions-list">analysis/sanctions-list/</a></span></dd></div></dl></aside><nav class="contents" aria-label="On this page"><p>On this page</p><ul><li><a href="#how-much-the-lists-overlap">How much the lists overlap</a></li><li><a href="#who-came-later">Who came later</a></li><li><a href="#when-the-lists-grew">When the lists grew</a></li><li><a href="#what-the-us-list-holds">What the US list holds</a></li><li><a href="#matching-names-across-alphabets">Matching names across alphabets</a></li><li><a href="#finding-listed-companies-from-a-register">Finding listed companies from a register</a></li><li><a href="#what-this-adds-up-to">What this adds up to</a></li><li><a href="#method-notes">Method notes</a></li><li><a href="#sources">Sources</a></li></ul></nav><div class="prose"><p>A company that screens its partners often checks more than one sanctions list, and the lists don’t move together. To compare them I first need to know which entry on one list is the same organisation as an entry on another. I match on the Russian tax number first, and the second half of this page tests how far names can do the same job.</p>
+<h2 id="how-much-the-lists-overlap">How much the lists overlap</h2>
+<figure class="plate" id="figure-1">
+<p class="plate-label"><span>Russian organisations by list</span></p>
+<div class="plate-area"><img src="/work/sanctions-lag/overlap.svg" alt="Bars for each combination of lists. Most matched organisations are on the US list only. Far fewer are on two lists, and 29 are on all three." width="320" height="194" /></div>
+<figcaption>Organisations with a tax number, listed since 24 February 2022.</figcaption>
+<p class="source">Source: the three lists.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup> Code: <a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/sanctions-lag">analysis/sanctions-lag/</a>.</p>
+</figure>
+<p>Since 24 February 2022 the three lists name 3,409 Russian organisations with a tax number between them. Only 29 are on all three. 2,801 are on the US list alone.</p>
+<p>Part of that is the data. The US list gives a tax number for 3,085 of the organisations it added in this period. The UK gives one for 352 and the EU for 300. A company listed without a number can’t be matched this way, so the overlap here is a minimum.</p>
+<h2 id="who-came-later">Who came later</h2>
+<figure class="plate" id="figure-2">
+<p class="plate-label"><span>Days between the first and second listing</span></p>
+<div class="plate-area"><picture><source media="(max-width: 599px)" srcset="/work/sanctions-lag/lags-narrow.svg" width="320" /><img src="/work/sanctions-lag/lags.svg" alt="Three rows of dots, one for each of the US-UK, US-EU and UK-EU pairs, placed by the number of days between the two listings. Most dots sit to the right of zero, meaning the second list named in the pair was later." width="600" /></picture></div>
+<figcaption>Each dot is one organisation on both lists of a pair. Dots to the right mean the second list was later.</figcaption>
+<p class="source">Source: as above. Code: <a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/sanctions-lag">analysis/sanctions-lag/</a>.</p>
+</figure>
+<table>
+<thead>
+<tr>
+<th>Pair</th>
+<th>On both</th>
+<th>Second later</th>
+<th>First later</th>
+<th>Same day</th>
+<th>Median wait when later, days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-UK</td>
+<td>161</td>
+<td>140</td>
+<td>21</td>
+<td>0</td>
+<td>180</td>
+</tr>
+<tr>
+<td>US-EU</td>
+<td>152</td>
+<td>124</td>
+<td>27</td>
+<td>1</td>
+<td>525</td>
+</tr>
+<tr>
+<td>UK-EU</td>
+<td>44</td>
+<td>33</td>
+<td>10</td>
+<td>1</td>
+<td>149</td>
+</tr>
+</tbody>
+</table>
+<p>In each pair, “second” is the list named second. In the US-UK pair, the UK listed 21 companies first. None were listed the same day.</p>
+<p>The US was usually first. Where the EU came after the US, half of those companies waited more than 525 days, about 17 months. Where the UK came after the US, the median was 180 days. Those medians cover only companies the second list went on to add. The conclusion says what they leave out.</p>
+<h2 id="when-the-lists-grew">When the lists grew</h2>
+<figure class="plate" id="figure-3">
+<p class="plate-label"><span>Organisations listed each month</span></p>
+<div class="plate-area"><picture><source media="(max-width: 599px)" srcset="/work/sanctions-lag/months-narrow.svg" width="320" /><img src="/work/sanctions-lag/months.svg" alt="Monthly bars of organisations added to the US, UK and EU lists since February 2022. The US adds them in larger batches." width="600" /></picture></div>
+<figcaption>All organisations on each list, with or without a tax number.</figcaption>
+<p class="source">Source: as above. Code: <a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/sanctions-lag">analysis/sanctions-lag/</a>.</p>
+</figure>
+<h2 id="what-the-us-list-holds">What the US list holds</h2>
+<p>The US list is the Treasury’s Specially Designated Nationals list. It covers people and companies owned or controlled by, or acting for, countries under sanctions, and groups listed under programmes that aren’t tied to one country. Their assets are blocked, and US persons are generally not allowed to deal with them.<sup><a href="#s6">6</a></sup></p>
+<p>Of the 19,635 entries now on the list, 12,084 were first published in 2022 or later. That is 62%. Of the 10,146 organisations, 7,941 carry a registry or tax number, or 78%. A number is a far better thing to screen on than a name. The others can only be matched by name and address. Entries removed since they were added are not counted.</p>
+<h2 id="matching-names-across-alphabets">Matching names across alphabets</h2>
+<p>A screening tool usually compares Latin letters, and documents don’t always use them. The UK Sanctions List gives 476 of its 1,702 organisations a name in Cyrillic as well, 668 names in all, because some have more than one. That makes a test with known answers: take a Cyrillic name and see whether it finds its own entry.</p>
+<p>Each rule adds to the one before.</p>
+<ol>
+<li>Spell the Cyrillic out letter by letter in Latin.</li>
+<li>Also drop the Russian words for the legal form, such as ООО and акционерное общество.</li>
+<li>Also accept names that share 80 percent of their words, in any order.</li>
+<li>Also accept names whose spelling is 85 percent alike.</li>
+</ol>
+<figure class="plate" id="figure-4">
+<p class="plate-label"><span>Cyrillic names that found their Latin spelling</span></p>
+<div class="plate-area"><picture><source media="(max-width: 599px), (min-width: 768px) and (max-width: 859px)" srcset="/work/name-matching/plate-1-narrow.svg" width="320" height="264" /><img src="/work/name-matching/plate-1.svg" alt="Four steps of matching rules. The share of names found rises from 32.8 percent to 57 percent. The number of names that also matched another entry rises from 10 to 28." width="520" height="264" /></picture></div>
+<figcaption>The wide bar is the share of names that found the right entry. The thin bar is the number of names that also matched a different one.</figcaption>
+<p class="source">Source: the UK Sanctions List.<sup><a href="#s3">3</a></sup> Code: <a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/name-matching">analysis/name-matching/</a>.</p>
+</figure>
+<p>Spelling alone found 32.8%. Dropping the legal forms took it to 40.1%. Word order added very little, at 40.4%. Allowing close spellings reached 57%, and it also nearly tripled the number of names that matched another entry, from 10 to 28.</p>
+<figure class="plate" id="figure-5">
+<p class="plate-label"><span>Right and wrong matches at each spelling threshold</span></p>
+<div class="plate-area"><img src="/work/name-matching/threshold.svg" alt="As the threshold drops from 95 to 70 percent alike, the share of right entries found rises slowly while wrong matches rise very fast." width="320" height="170" /></div>
+<figcaption>Each row loosens the fourth rule. The number on the right is wrong entries returned for every 100 right ones.</figcaption>
+<p class="source">Source: as above. Code: <a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/name-matching-threshold">analysis/name-matching-threshold/</a>.</p>
+</figure>
+<p>I ran the last rule again at six thresholds. From 95% down to 85% alike, names found rose from 46.9% to 57% and wrong entries went from 3 to 9 for every 100 right ones. Going down to 70% found 67.8%, but 97 wrong entries came with every 100 right. A person would then read about as many false hits as true ones.</p>
+<p>Even the loosest rules left gaps. 287 of the 668 names (43%) found nothing. For 190 of the 476 organisations (39.9%), none of their Cyrillic names found the entry. In the ones I read, the usual reason is that the listed Latin name is a translation and not a spelling. Русская медная компания is listed as Russian Copper Company. No spelling rule can get from one to the other.</p>
+<h2 id="finding-listed-companies-from-a-register">Finding listed companies from a register</h2>
+<p>A screen that finds nothing is only useful if it can find something. The US list gives a register code for 178 organisations. I fetched those records from GLEIF, 177 of them, and searched the list with the names the register holds.<sup><a href="#s5">5</a></sup> The right answer was known each time.</p>
+<figure class="plate" id="figure-6">
+<p class="plate-label"><span>Listed companies found again from the register's names</span></p>
+<div class="plate-area"><img src="/work/ownership-screen/control.svg" alt="Two sets of bars. With the legal name only, most listed companies are missed. With the other names the register holds, most are found exactly." width="320" height="172" /></div>
+<figcaption>The same 177 companies, searched two ways.</figcaption>
+<p class="source">Source: GLEIF LEI records and the US list.<sup><a href="#s5">5</a></sup><sup><a href="#s2">2</a></sup> Code: <a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/ownership-control">analysis/ownership-control/</a>.</p>
+</figure>
+<p>With the legal name alone, 54 matched exactly, 1 was held for review and 122 were missed. That adds up to all 177. The reason is mostly the alphabet. 114 of the legal names are not in Latin letters, and none of those matched. Of the 63 that are, 54 matched exactly, 1 was held for review and 8 were missed.</p>
+<p>With the other names on each record, including transliterations, 161 matched exactly, 1 was held for review and 15 were still missed. That adds up to all 177. So a screen should use every name a register has. This test is also kinder than real life, because a list often copies its spelling from registers.</p>
+<h2 id="what-this-adds-up-to">What this adds up to</h2>
+<p>The US usually lists Russian companies first. The UK and EU list fewer of them, and later. Matching by name, especially across alphabets, misses many that a tax number or the list’s own spelling would catch.</p>
+<p><strong>What stands out</strong></p>
+<ul>
+<li>The overlap is small. 29 of 3,409 organisations are on all three lists, and 2,801 are on the US list only. That is a minimum, since the UK gives tax numbers for 352 and the EU for 300, against the US’s 3,085.</li>
+<li>When the EU came after the US, the median wait was 525 days. When the UK came after the US, it was 180 days.</li>
+<li>Most current US entries are recent. 62% were first published in 2022 or later, and 78% of organisations carry an ID number.</li>
+<li>Cyrillic names found their own Latin entry 32.8% of the time by spelling alone and 57% with all four rules. Loosening to 70% similarity brought 97 wrong entries for every 100 right ones.</li>
+<li>With only legal names, 54 of 177 listed companies were found exactly (31%). With every register name, 161 were (91%).</li>
+</ul>
+<p>In practice I would screen on tax numbers and other identifiers first, then search every name a register holds, including the lists’ own Cyrillic names. The waits above cover companies that did get listed later, and real screening is harder than these tests, which start from names known to be listed.</p>
+<h2 id="method-notes">Method notes</h2>
+<ul>
+<li>Only entries for organisations are read. People, ships and aircraft are skipped before any name is taken, and no name is written to the outputs.</li>
+<li>A Russian tax number, the INN, has ten digits, and the last one is a check digit that catches most typing errors. Only numbers that pass the check are used.</li>
+<li>The US date is when the US first published the entry on any of its lists. For a few companies that was an earlier, narrower list, so the US can look earlier than a full block really was.</li>
+<li>192 organisations on the EU list have no listing date in the file. I left them out.</li>
+<li>Matched pairs share a spelled name in 78% to 84% of cases. The rest differ in spelling or language, which is why I matched on numbers.</li>
+<li>I read the lists as published on one day. Entries removed before then are not counted.</li>
+<li>In the Cyrillic test, a Cyrillic name is one whose letters are mostly Cyrillic. Latin names are lowercased, accents and legal forms are removed, then compared. One spelling table was used, and passport, library and press styles differ.</li>
+<li>The thresholds are my own choice and were not tuned on separate data. A name that also matched another entry isn’t always wrong, since related companies can share a name. Arabic, Chinese and other scripts are not tested.</li>
+<li>In the register test, two names of two words or more that share 80 percent of their words are held for review. Nothing is called a hit by the program alone.</li>
+<li>Some parties are blocked without being listed, such as a company owned by listed persons at half or more.<sup><a href="#s7">7</a></sup> So a list is not the full set of blocked parties.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ol>
+<li><span id="s1"></span>US Treasury, Office of Foreign Assets Control, <a href="https://sanctionslist.ofac.treas.gov/Home/SdnList">Sanctions List Service</a>, enhanced XML, accessed 2026-12-14. US government work.</li>
+<li><span id="s2"></span>US Treasury, Office of Foreign Assets Control, <a href="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/SDN.CSV">SDN.CSV</a> and <a href="https://sanctionslistservice.ofac.treas.gov/api/PublicationPreview/exports/ALT.CSV">ALT.CSV</a>, accessed 2026-12-14.</li>
+<li><span id="s3"></span>Foreign, Commonwealth and Development Office, <a href="https://www.gov.uk/government/publications/the-uk-sanctions-list">UK Sanctions List</a>, accessed 2026-12-14. Open Government Licence v3.0.</li>
+<li><span id="s4"></span>European Commission, <a href="https://data.europa.eu/data/datasets/consolidated-list-of-persons-groups-and-entities-subject-to-eu-financial-sanctions">consolidated financial sanctions list</a>, accessed 2026-12-14. Reuse allowed with acknowledgement.</li>
+<li><span id="s5"></span>Global Legal Entity Identifier Foundation, <a href="https://api.gleif.org/api/v1/lei-records">LEI records</a>, accessed 2026-12-14. Licence: <a href="https://www.gleif.org/en/meta/lei-data-terms-of-use">CC0</a>. GLEIF does not endorse this page.</li>
+<li><span id="s6"></span>OFAC, <a href="https://ofac.treasury.gov/faqs/18">FAQ 18: What is an SDN?</a>, accessed 2026-12-14.</li>
+<li><span id="s7"></span>OFAC, <a href="https://ofac.treasury.gov/faqs/91">FAQ 91: What lists does OFAC maintain?</a>, updated 2024-08-21, accessed 2026-12-14.</li>
+</ol>
+<p>Reuse: the US files are works of the US federal government, which are not subject to US copyright (<a href="https://www.law.cornell.edu/uscode/text/17/105">17 U.S.C. 105</a>, accessed 2026-12-14). No endorsement by the Treasury is implied.</p>
+</div></div><div class="wrap after"><nav class="neighbours" aria-label="Previous and next"><a href="/work/ericsson-due-diligence/"><span>← Previous</span>Ericsson: a public-filings review</a><a href="/work/listing-network/"><span>Next →</span>Listing network</a></nav></div></article></main><footer class="site-footer"><ul><li><a href="https://github.com/speyyman">GitHub</a></li><li><a href="mailto:saeeeed@duck.com">saeeeed@duck.com</a></li></ul><ul><li><a href="/writing/">Writing</a></li><li><a href="/research/">Research</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/speyyman/portfolio-source">Code</a></li></ul><p>© 2026 Saeed Peyman</p></footer><script type="module">document.querySelectorAll(`figure.plate`).forEach((e,t)=>e.id||=`figure-${t+1}`);var e=location.hash.match(/^#plate-(\d+)$/);e&&document.getElementById(`figure-${e[1]}`)?location.replace(`#figure-${e[1]}`):/^#figure-\d+$/.test(location.hash)&&document.querySelector(location.hash)?.scrollIntoView();</script></body></html>

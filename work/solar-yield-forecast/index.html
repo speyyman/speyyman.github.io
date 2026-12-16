@@ -1,0 +1,106 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solar yield capstone — Saeed Peyman</title><meta name="description" content="Our team capstone on solar output in Jordan, which I later re-ran: forecasts for the next hour and the next day, tested on a year the models never saw."><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0c0c"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f1ea"><meta name="color-scheme" content="light dark"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><link rel="canonical" href="https://speyyman.github.io/work/solar-yield-forecast/"><meta property="og:type" content="article"><meta property="og:url" content="https://speyyman.github.io/work/solar-yield-forecast/"><meta property="og:title" content="Solar yield capstone — Saeed Peyman"><meta property="og:description" content="Our team capstone on solar output in Jordan, which I later re-ran: forecasts for the next hour and the next day, tested on a year the models never saw."><meta property="og:image" content="https://speyyman.github.io/og/solar-yield-forecast.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Solar yield capstone — Saeed Peyman"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://speyyman.github.io/og/solar-yield-forecast.png"><script type="application/ld+json">{"@context":"https://schema.org","author":{"@type":"Person","name":"Saeed Peyman","url":"https://speyyman.github.io/","sameAs":["https://github.com/speyyman"]},"url":"https://speyyman.github.io/work/solar-yield-forecast/","@type":"CreativeWork","name":"Solar yield capstone"}</script><link rel="stylesheet" href="/_astro/theme.CLc8j4yN.css"><style>@font-face{font-family:IBM Plex Mono;font-style:normal;font-display:swap;font-weight:400;src:url(/_astro/ibm-plex-mono-latin-400-normal.B6RhGwqP.woff2)format("woff2"),url(/_astro/ibm-plex-mono-latin-400-normal.VQZwGNOI.woff)format("woff")}
+</style></head><body><a class="skip" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="/">Saeed Peyman</a><nav aria-label="Site"><a href="/#index">Work</a><a href="/research/">Research</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="mailto:saeeeed@duck.com">Email</a></nav></header><main id="main"><article class="entry"><header class="hero ink-light" style="--bg-cover:#446555;--ink-cover:#ece7dc"><div class="wrap"><p class="hero-meta">Capstone · Team project 2022 to 2023, re-run 14 December 2026</p><h1 class="face-condensed">Solar yield capstone</h1><img class="hero-art" src="/covers/stripes.webp" alt="" width="800" height="600"></div></header><div class="column"><p class="lede">Our team capstone on solar output in Jordan, which I later re-ran: forecasts for the next hour and the next day, tested on a year the models never saw.</p><aside class="about-entry"><dl><div><dt>Team project</dt><dd>2022 to 2023, re-run 14 December 2026</dd></div><div><dt>First published</dt><dd>22 October 2026</dd></div><div><dt>Status</dt><dd>Capstone complete, re-run in December 2026</dd></div><div><dt>Team</dt><dd>Four people, MIT ReACT</dd></div><div><dt>Built with</dt><dd>Python, pandas, scikit-learn, Keras, statsmodels</dd></div><div><dt>Code</dt><dd><span class="line"><a href="https://github.com/speyyman/portfolio-source/tree/main/analysis/solar-capstone">analysis/solar-capstone/</a></span></dd></div></dl><p class="actions"><a class="button" href="/research/solar-two-sites/"><span>Later study: two-site solar forecasts</span><span aria-hidden="true">→</span></a></p></aside><div class="prose"><p>This was my team’s capstone at MIT ReACT. Jordan was adding a lot of solar power, and a grid has to know how much a plant will give. We worked with readings from a large solar plant in Mafraq, Jordan, and built models that turn weather readings into electricity output.</p>
+<h2 id="the-data">The data</h2>
+<p>The readings came every ten minutes, from 2019 to 2022. One set recorded the electricity the plant produced. The other recorded sunlight on the panels, air and panel temperature, the curtailment setpoint and plant availability. We matched the two by time, kept the daytime rows and dropped rows with missing values.</p>
+<h2 id="what-we-tried">What we tried</h2>
+<p>We started with linear regression, one year at a time and then on several years together. Then we trained a small neural network. We also tried a time series approach that removes the daily and monthly patterns and models what is left.</p>
+<p>The team’s notebooks scored R² from 0.41 to 0.95 on randomly picked test rows, with different inputs per row, so I don’t compare them with what follows.</p>
+<p>The neural network barely beat the straight line. These tests also had weak spots. Test rows were picked at random, there was no simple method to compare against, and the hourly and daily forecasts we wanted were never built.</p>
+<h2 id="finishing-it">Finishing it</h2>
+<p>On 14 December 2026, three years after the capstone, I re-ran it from the raw readings. I trained on 2019 to 2021 and tested on January to October 2022, which the models never saw. I also threw out readings of output and sunlight that cannot be real. The files also hold 9,550 air temperatures from 2019 that cannot be real. No model here uses air temperature, so those don’t affect the results. Errors below are the root mean square error as a share of the plant’s 51 MW rating, in daylight. Lower is better.</p>
+<h3 id="output-from-the-same-moments-weather">Output from the same moment’s weather</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Error</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simple physical estimate</td>
+<td>16.0%</td>
+<td>0.76</td>
+</tr>
+<tr>
+<td>Linear regression</td>
+<td>15.2%</td>
+<td>0.78</td>
+</tr>
+<tr>
+<td>Boosted trees</td>
+<td>15.2%</td>
+<td>0.78</td>
+</tr>
+</tbody>
+</table>
+<p>The physical estimate takes output as proportional to sunlight, minus a little for hot panels. The trained models beat it by only about 5%. These scores are lower than the team’s, but the rows and the cleaning differ, so the two sets don’t compare directly.</p>
+<h3 id="the-next-hour">The next hour</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Error</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same as the last hour</td>
+<td>21.4%</td>
+<td>0.57</td>
+</tr>
+<tr>
+<td>Last hour, adjusted for the time of day</td>
+<td>12.6%</td>
+<td>0.85</td>
+</tr>
+<tr>
+<td>Boosted trees</td>
+<td>9.8%</td>
+<td>0.91</td>
+</tr>
+</tbody>
+</table>
+<p>This is where a model earns its place. It cuts the error of the better simple method by 22%.</p>
+<h3 id="the-next-day">The next day</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Error</th>
+<th>R²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Same hour yesterday</td>
+<td>21.3%</td>
+<td>0.57</td>
+</tr>
+<tr>
+<td>Average of the past week at that hour</td>
+<td>17.8%</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>Boosted trees</td>
+<td>16.9%</td>
+<td>0.73</td>
+</tr>
+</tbody>
+</table>
+<p>A day ahead, the model is only 5% better than the past week’s average. Past readings say little about tomorrow’s clouds. A day-ahead forecast needs a weather forecast. My <a href="/research/solar-two-sites/">two-site study</a> does that, at two other plants.</p>
+<h2 id="what-this-adds-up-to">What this adds up to</h2>
+<p>On a year the models never saw, the next-hour model earns its place and the day-ahead one barely does. The same-moment models do only a little better than a simple physical estimate.</p>
+<p><strong>What stands out</strong></p>
+<ul>
+<li>Next hour: boosted trees cut the error of the better simple method by 22%, from 12.6% to 9.8% of the plant’s rating.</li>
+<li>Same moment: trained models beat the physical estimate by about 5%, from 16.0% to 15.2%.</li>
+<li>Day ahead: the model is only 5% better than the past week’s average, from 17.8% to 16.9%.</li>
+</ul>
+<p>This is one plant and one test year, which stops in October. The next-hour scores keep hours where the measured sunlight was above 20 W/m², something a live forecaster wouldn’t know yet. The next step would be adding a weather forecast for the day ahead, as the two-site study does. The raw plant data isn’t mine to share.</p>
+<h2 id="my-part">My part</h2>
+<p>We were four people from three countries, working online. I took on much of the data preparation and the forecasting models. Later I ran a separate study of my own, on two public plants in California and Colorado. It shares no code or data with the capstone. The <a href="/research/solar-two-sites/">study page</a> has the working paper and an essay on its worst forecast days.</p>
+</div></div><div class="wrap after"><nav class="neighbours" aria-label="Previous and next"><a href="/research/solar-two-sites/"><span>← Previous</span>How much of a solar forecast is skill?</a><a href="/#forecasting"><span>All in</span>Forecasting research</a></nav></div></article></main><footer class="site-footer"><ul><li><a href="https://github.com/speyyman">GitHub</a></li><li><a href="mailto:saeeeed@duck.com">saeeeed@duck.com</a></li></ul><ul><li><a href="/writing/">Writing</a></li><li><a href="/research/">Research</a></li><li><a href="/about/">About</a></li><li><a href="https://github.com/speyyman/portfolio-source">Code</a></li></ul><p>© 2026 Saeed Peyman</p></footer><script type="module">document.querySelectorAll(`figure.plate`).forEach((e,t)=>e.id||=`figure-${t+1}`);var e=location.hash.match(/^#plate-(\d+)$/);e&&document.getElementById(`figure-${e[1]}`)?location.replace(`#figure-${e[1]}`):/^#figure-\d+$/.test(location.hash)&&document.querySelector(location.hash)?.scrollIntoView();</script></body></html>

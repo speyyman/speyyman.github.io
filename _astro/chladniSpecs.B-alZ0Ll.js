@@ -1,0 +1,1 @@
+var e=14e3,t={square:1,disc:3},n={square:{hz:`82.7 Hz`,nearest:`82.7 Hz`,mode:`Ω 19.60`,motion:`0.92`},disc:{hz:`346 Hz`,nearest:`346 Hz`,mode:`1 diameter, 1 circle`,motion:`1.61`}},r=1600,i=e=>40*(r/40)**(e/1e3),a=e=>1e3*Math.log(e/40)/Math.log(r/40),o=e=>`/figures/fig-plate-${e}.png`;export{i as a,o as i,e as n,a as o,n as r,t};
