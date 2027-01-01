@@ -1,0 +1,11 @@
+{
+  "name": "Plate Studio",
+  "short_name": "Plate Studio",
+  "description": "Dither procedural engravings and your own images for screens and e-paper.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f6",
+  "theme_color": "#f5f6f6",
+  "icons": [{ "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

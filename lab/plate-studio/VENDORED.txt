@@ -1,0 +1,2 @@
+Plate Studio, built from github.com/speyyman/plate-engine at d413e323ca9bc6eb44ae7de9470c0ddc7af5ba6c.
+Do not edit; rerun scripts/vendor-plate-studio.mjs.
